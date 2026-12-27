@@ -1,0 +1,127 @@
+set(source_files
+	camModule.pyx
+	colorInfo.pyx
+	consoleModule.pyx
+	constInfo.pyx
+	debugInfo.pyx
+	dragon_soul_refine_settings.pyx
+	emoji_config.pyx
+	emotion.pyx
+	game.pyx
+	inGameWiki.pyx
+	inGameWikiUI.pyx
+	interfaceModule.pyx
+	introCreate.pyx
+	introEmpire.pyx
+	introLoading.pyx
+	introLogin.pyx
+	introLogo.pyx
+	introSelect.pyx
+	localeInfo.pyx
+	looptimer.pyx
+	mouseModule.pyx
+	musicInfo.pyx
+	networkModule.pyx
+	playerSettingModule.pyx
+	Prototype.pyx
+	serverCommandParser.pyx
+	serverInfo.pyx
+	stringCommander.pyx
+	switchbot.pyx
+	system.pyx
+	ui.pyx
+	ui12zi.pyx
+	uiAcce.pyx
+	uiAffectShower.pyx
+	uiAttachMetin.pyx
+	uiBattlePass.pyx
+	uiChangeLook.pyx
+	uiCharacter.pyx
+	uiCharacterDetails.pyx
+	uiChat.pyx
+	uiCommon.pyx
+	uiCube.pyx
+	uiDetachMetin.pyx
+	uidragonlairranking.pyx
+	uiDragonSoul.pyx
+	uiDungeonInfo.pyx
+	uiDungeonCooltime.pyx
+	uiEquipmentDialog.pyx
+	uiEx.pyx
+	uiEx2.pyx
+	uiExchange.pyx
+	uiFishingGame.pyx
+	uiGameButton.pyx
+	uiGemShop.pyx
+	uiGuild.pyx
+	uiGuildStorage.pyx
+	uiHelp.pyx
+	uiHuntingMissions.pyx
+	uiInfoChat.pyx
+	uiInventory.pyx
+	uiItemCombination.pyx
+	uiItemPreview.pyx
+	uiMaintenance.pyx
+	uiMapNameShower.pyx
+	uiMessagePopup.pyx
+	uiMessenger.pyx
+	uiMiniGame.pyx
+	uiMiniGameAttendance.pyx
+	uiMiniGameFishEvent.pyx
+	uiMiniGameRoulette.pyx
+	uiMiniGameRumi.pyx
+	uiMiniGameYutnori.pyx
+	uiMiniMap.pyx
+	uiMyShopDecoration.pyx
+	uiNation.pyx
+	uiofflineshop.pyx
+	uiOptionWindow.pyx
+	uiParty.pyx
+	uiPetInfo.pyx
+	uiPetSystem.pyx
+	uiPhaseCurtain.pyx
+	uiPickMoney.pyx
+	uiPlayerGauge.pyx
+	uiPointReset.pyx
+	uiPrivateShopBuilder.pyx
+	uiPrivateShopSearch.pyx
+	uiQuest.pyx
+	uiQuestTimer.pyx
+	uiRefine.pyx
+	uiRestart.pyx
+	uiSafebox.pyx
+	uiScriptLocale.pyx
+	uiSelectAttr.pyx
+	uiSelectItem.pyx
+	uiSelectItemEx.pyx
+	uiSelectLanguage.pyx
+	uiSelectMusic.pyx
+	uiSelectStorage.pyx
+	uiShop.pyx
+	uiSkillTree.pyx
+	uiSplitItem.pyx
+	uiSwitchChannel.pyx
+	uiSystem.pyx
+	uiTarget.pyx
+	uiTaskBar.pyx
+	uiTip.pyx
+	uiToolTip.pyx
+	uiUploadMark.pyx
+	uiWeb.pyx
+	uiWhisper.pyx
+	uiWorldBossInfo.pyx
+	uiWarBoard.pyx
+	ui_event.pyx
+	ui_modern_controls.pyx
+	utils.pyx
+)
+
+message(STATUS "Adding python scripts")
+
+metin2_add_python_library(
+	TARGET metin2client_script
+	SOURCES ${source_files}
+	INCLUDE_DIRECTORIES ${METIN2_ROOT}/src/client/lib
+)
+
+target_link_libraries(metin2client_script PRIVATE metin2client_lib metin2client_game devil_shared)

@@ -1,0 +1,73 @@
+# Allowlist .gitignore: upload ONLY Metin2 client source + required src-related files.
+# Everything else is ignored by default.
+
+# 1. Ignore everything at the repository root
+/*
+!/.gitignore
+
+# 2. Traverse into source_SERVER_BIN/source/
+!/source_SERVER_BIN/
+/source_SERVER_BIN/*
+!/source_SERVER_BIN/source/
+/source_SERVER_BIN/source/*
+
+# 3. Allow top-level build/meta files needed by the client source
+!/source_SERVER_BIN/source/CMakeLists.txt
+!/source_SERVER_BIN/source/README.md
+!/source_SERVER_BIN/source/build.sh
+!/source_SERVER_BIN/source/buildtool/
+!/source_SERVER_BIN/source/buildtool/**
+
+# Allow thirdparty/Config.cmake only (full thirdparty/ is ~1.07 GB with >100 MB CEF files)
+!/source_SERVER_BIN/source/thirdparty/
+/source_SERVER_BIN/source/thirdparty/*
+!/source_SERVER_BIN/source/thirdparty/Config.cmake
+
+# 4. Traverse into src/ and allow only client/ + share/ (shared headers/code used by client)
+!/source_SERVER_BIN/source/src/
+/source_SERVER_BIN/source/src/*
+!/source_SERVER_BIN/source/src/CMakeLists.txt
+!/source_SERVER_BIN/source/src/client/
+!/source_SERVER_BIN/source/src/client/**
+!/source_SERVER_BIN/source/src/share/
+!/source_SERVER_BIN/source/src/share/**
+
+# 5. Re-ignore CMake, MSVC, Python cache, build artifacts, and backup archives inside allowed paths
+**/.vs/
+**/*.dir/
+**/*.tlog/
+**/*.lastbuildstate
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/CTestTestfile.cmake
+**/CPackConfig.cmake
+**/CPackSourceConfig.cmake
+**/*.vcxproj
+**/*.vcxproj.filters
+**/*.vcxproj.user
+**/*.vcxproj.FileListAbsolute.txt
+**/*.sln
+**/*.ipch
+**/*.pch
+**/*.obj
+**/*.o
+**/*.pdb
+**/*.idb
+**/*.ilk
+**/*.lib
+**/*.exp
+**/*.a
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.log
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.7z
+**/*.rar
+**/*.zip
+**/*.tar
+**/*.gz
